@@ -25,7 +25,7 @@ export function Inspector() {
       <div
         className={cn(
           "border-border bg-card sticky bottom-0 -mx-5 mt-auto -mb-5 border-t p-5",
-          (phase === "result" || phase === "ready") && "max-lg:hidden",
+          phase === "result" && "max-lg:hidden",
         )}
       >
         <ActionButton />
