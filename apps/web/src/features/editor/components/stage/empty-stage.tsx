@@ -20,8 +20,8 @@ export function EmptyStage() {
   const underlineId = useId();
 
   return (
-    <div className="flex flex-col gap-4">
-      <div role="tablist" aria-label="Image source" className="flex gap-1 border-b border-border">
+    <div className={cn("flex flex-col gap-4", error && "lg:pt-20")}>
+      <div role="tablist" aria-label="Image source" className="border-border flex gap-1 border-b">
         {TABS.map((tab) => (
           <button
             key={tab.id}
@@ -30,13 +30,16 @@ export function EmptyStage() {
             aria-selected={source === tab.id}
             onClick={() => setSource(tab.id)}
             className={cn(
-              "relative min-h-11 cursor-pointer px-3.5 font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-ring",
+              "focus-visible:outline-ring relative min-h-11 cursor-pointer px-3.5 font-semibold transition-colors focus-visible:outline-2",
               source === tab.id ? "text-foreground" : "text-muted-foreground hover:text-foreground",
             )}
           >
             {tab.label}
             {source === tab.id && (
-              <motion.span layoutId={`source-underline-${underlineId}`} className="absolute inset-x-0 -bottom-px h-0.5 bg-brand" />
+              <motion.span
+                layoutId={`source-underline-${underlineId}`}
+                className="bg-brand absolute inset-x-0 -bottom-px h-0.5"
+              />
             )}
           </button>
         ))}

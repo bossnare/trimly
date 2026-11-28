@@ -11,18 +11,18 @@ export function ReadyStage() {
 
   return (
     <div className="flex flex-col gap-3">
-      <div className="relative aspect-[4/3] overflow-hidden rounded-xl border border-input bg-muted">
+      <div className="border-input bg-muted relative aspect-4/3 overflow-hidden rounded-xl border xl:mt-20">
         <PreviewImage src={source.objectUrl} alt={`Original image: ${source.name}`} />
       </div>
-      <div className="flex min-w-0 items-center gap-3 rounded-xl border border-input bg-card px-4 py-3">
-        <FileImage aria-hidden className="size-5 shrink-0 text-brand" />
+      <div className="border-input bg-card flex min-w-0 items-center gap-3 rounded-xl border px-4 py-3">
+        <FileImage aria-hidden className="text-brand size-5 shrink-0" />
         <div className="min-w-0 flex-1">
           <p className="truncate text-sm font-semibold">{source.name}</p>
-          <p className="text-xs text-muted-foreground">
+          <p className="text-muted-foreground text-xs">
             {source.width} × {source.height} px · {(source.size / 1024 / 1024).toFixed(2)} MB
           </p>
         </div>
-        <span className="shrink-0 text-xs font-medium text-muted-foreground">Ready</span>
+        <span className="text-muted-foreground shrink-0 text-xs font-medium">Ready</span>
       </div>
     </div>
   );
