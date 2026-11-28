@@ -14,7 +14,7 @@ export function Inspector() {
   return (
     <aside
       aria-label="Settings"
-      className="flex flex-col w-full gap-5 p-5 pb-0 overflow-x-hidden border-t bg-card border-border lg:w-86 lg:shrink-0 lg:overflow-y-auto lg:border-t-0 lg:border-l"
+      className="flex flex-col w-full gap-5 p-5 pb-0 overflow-x-hidden overflow-y-hidden border-t bg-card border-border lg:w-86 lg:shrink-0 lg:overflow-y-auto lg:border-t-0 lg:border-l"
     >
       <header className="space-y-1.5">
         <h2 className="text-2xl font-semibold tracking-tight font-heading">{tool.title}</h2>
@@ -25,7 +25,7 @@ export function Inspector() {
       <div
         className={cn(
           "border-border bg-card sticky bottom-0 -mx-5 mt-auto -mb-5 border-t p-5",
-          phase === "result" && "max-lg:hidden",
+          (phase === "result" || phase === "ready") && "max-lg:hidden",
         )}
       >
         <ActionButton />
