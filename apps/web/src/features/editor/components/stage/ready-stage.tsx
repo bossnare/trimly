@@ -11,7 +11,7 @@ export function ReadyStage() {
 
   return (
     <div className="flex flex-col gap-3">
-      <div className="border-input bg-muted relative aspect-[4/3] overflow-hidden rounded-xl border xl:mt-20">
+      <div className="border-input bg-muted relative aspect-4/3 overflow-hidden rounded-xl border xl:mt-20">
         <PreviewImage src={source.objectUrl} alt={`Original image: ${source.name}`} />
       </div>
       <div className="border-input bg-card flex min-w-0 items-center gap-3 rounded-xl border px-4 py-3">

@@ -20,7 +20,7 @@ export function EmptyStage() {
   const underlineId = useId();
 
   return (
-    <div className="flex flex-col gap-4 lg:mt-20">
+    <div className={cn("flex flex-col gap-4", error && "lg:pt-20")}>
       <div role="tablist" aria-label="Image source" className="border-border flex gap-1 border-b">
         {TABS.map((tab) => (
           <button
