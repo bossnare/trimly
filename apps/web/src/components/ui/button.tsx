@@ -9,9 +9,9 @@ export const buttonVariants = cva(
     variants: {
       variant: {
         /** Solid monochrome pill: near-black in light mode, near-white in dark mode. */
-        primary: "bg-primary text-primary-foreground hover:bg-primary/90",
-        outline: "border border-input bg-transparent text-foreground hover:bg-accent",
-        ghost: "bg-transparent text-foreground hover:bg-accent",
+        primary: "bg-primary text-primary-foreground hover:bg-primary/90 active:opacity-60",
+        outline: "border border-input bg-transparent text-foreground hover:bg-accent active:bg-accent",
+        ghost: "bg-transparent text-foreground hover:bg-accent active:bg-accent",
       },
       size: {
         sm: "h-11 px-5 text-[15px]",

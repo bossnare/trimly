@@ -2,7 +2,7 @@ import { FACTS } from "../content";
 
 export function Facts() {
   return (
-    <section id="numbers" className="mx-auto max-w-270 scroll-mt-24 px-5 pt-36 md:px-8">
+    <section id="numbers" className="mx-auto max-w-[1200px] scroll-mt-24 px-5 pt-36 md:px-8">
       <dl className="border-border grid grid-cols-2 gap-y-8 border-t pt-10 lg:grid-cols-4">
         {FACTS.map((fact, index) => (
           <div

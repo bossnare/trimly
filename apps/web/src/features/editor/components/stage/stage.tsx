@@ -7,6 +7,7 @@ import { ErrorStage } from "./error-stage";
 import { ProcessingStage } from "./processing-stage";
 import { ReadyStage } from "./ready-stage";
 import { ResultStage } from "./result-stage";
+import { cn } from "@/lib/utils/cn";
 
 const VIEWS = {
   empty: EmptyStage,
@@ -21,7 +22,12 @@ export function Stage() {
   const { phase } = useProcessing();
   const View = VIEWS[phase];
   return (
-    <main className="flex min-w-0 flex-1 flex-col items-center justify-center bg-[radial-gradient(var(--border)_1px,transparent_1px)] bg-size-[24px_24px] p-4 lg:overflow-y-auto lg:p-7">
+    <main
+      className={cn(
+        phase === "ready" || (phase === "result" && "sticky top-0 z-20"),
+        "flex min-w-0 flex-1 flex-col items-center justify-center bg-[radial-gradient(var(--border)_1px,transparent_1px)] bg-size-[24px_24px] p-4 lg:overflow-y-auto lg:p-7",
+      )}
+    >
       <div className="w-full max-w-180">
         <AnimatePresence mode="wait" initial={false}>
           <motion.div

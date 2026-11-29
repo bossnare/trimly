@@ -31,7 +31,7 @@ export function ResultStage() {
   const isCutout = state.tool === "removeBackground" && state.options.removeBackground.fill === "transparent";
 
   return (
-    <div className="flex flex-col gap-4">
+    <div className="flex flex-col gap-4 xl:mt-16">
       <CompareSlider
         className="border-input rounded-xl border"
         before={<PreviewImage src={source.objectUrl} alt={`Original image: ${source.name}`} />}

@@ -11,10 +11,10 @@ export function ReadyStage() {
 
   return (
     <div className="flex flex-col gap-3">
-      <div className="border-input bg-muted relative aspect-4/3 overflow-hidden rounded-xl border xl:mt-20">
+      <div className="border-input bg-muted relative aspect-4/3 overflow-hidden rounded-xl border xl:mt-16">
         <PreviewImage src={source.objectUrl} alt={`Original image: ${source.name}`} />
       </div>
-      <div className="border-input bg-card flex min-w-0 items-center gap-3 rounded-xl border px-4 py-3">
+      <div className="border-input bg-card flex min-w-0 items-center gap-3 rounded-full border px-6 py-3">
         <FileImage aria-hidden className="text-brand size-5 shrink-0" />
         <div className="min-w-0 flex-1">
           <p className="truncate text-sm font-semibold">{source.name}</p>

@@ -28,9 +28,11 @@ export function ToolRail() {
             {active && (
               <motion.span
                 layoutId="tool-rail-active"
-                className="bg-muted border-brand absolute inset-0 rounded-t-xl border-b-2"
+                className="bg-muted border-brand absolute inset-0 rounded-xl"
                 transition={{ type: "spring", stiffness: 500, damping: 40 }}
-              />
+              >
+                <span aria-hidden className="bg-brand absolute inset-y-3 left-0 w-0.75 rounded-r-full" />
+              </motion.span>
             )}
             <Icon aria-hidden className="relative size-5 shrink-0" />
             <span className="relative">{label}</span>

@@ -3,7 +3,7 @@ import { SectionHeading } from "./section-heading";
 
 export function Steps() {
   return (
-    <section id="how" className="mx-auto max-w-[1080px] scroll-mt-24 px-5 pt-36 md:px-8">
+    <section id="how" className="mx-auto max-w-[1200px] scroll-mt-24 px-5 pt-36 md:px-8">
       <SectionHeading className="mb-14 max-w-[620px]">From file to download in three moves.</SectionHeading>
       <ol className="grid gap-8 lg:grid-cols-3">
         {STEPS.map((step, index) => (
