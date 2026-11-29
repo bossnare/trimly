@@ -20,7 +20,9 @@ export function Inspector() {
         <h2 className="text-2xl font-semibold tracking-tight font-heading">{tool.title}</h2>
         <p className="text-sm leading-relaxed text-muted-foreground">{tool.description}</p>
       </header>
-      <OptionsPanel />
+      <div className="pb-5 lg:pb-0">
+        <OptionsPanel />
+      </div>
       {/* On small screens the sticky download bar replaces this button once there is a result. */}
       <div
         className={cn(

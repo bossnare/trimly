@@ -16,7 +16,7 @@ export function ProductWindow() {
   const isCutout = tool === "removeBackground";
 
   return (
-    <section className="relative mx-auto max-w-[1080px] px-5 pt-[72px] md:px-8" aria-label="Product preview">
+    <section className="relative mx-auto max-w-[1200px] px-5 pt-[72px] md:px-8" aria-label="Product preview">
       <div aria-hidden className="glow pointer-events-none absolute top-10 left-1/2 h-[520px] w-[900px] max-w-full -translate-x-1/2" />
       <div className="relative rounded-[28px] border border-input bg-card p-2">
         <div className="overflow-hidden rounded-[20px] border border-border bg-background">

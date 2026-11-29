@@ -9,7 +9,7 @@ import { Tile } from "./tile";
 
 export function ToolsBento() {
   return (
-    <section id="tools" className="mx-auto max-w-[1080px] scroll-mt-24 px-5 pt-36 md:px-8">
+    <section id="tools" className="mx-auto max-w-[1200px] scroll-mt-24 px-5 pt-36 md:px-8">
       <div className="mb-10 flex flex-wrap items-end justify-between gap-6">
         <SectionHeading className="max-w-[560px]">Four tools, tuned for the details.</SectionHeading>
         <p className="text-muted-foreground max-w-[380px] text-[17px] leading-relaxed">

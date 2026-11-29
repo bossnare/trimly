@@ -9,7 +9,7 @@ export function LandingNav() {
     <div className="sticky top-3 z-20 px-4">
       <nav
         aria-label="Main"
-        className="border-border bg-background/70 mx-auto flex max-w-270 items-center justify-between gap-4 rounded-full border py-2 pr-2 pl-4 backdrop-blur-md"
+        className="border-border bg-background/70 mx-auto flex max-w-[1200px] items-center justify-between gap-4 rounded-full border py-2 pr-2 pl-4 backdrop-blur-md"
       >
         <Logo />
         <ul className="text-muted-foreground flex gap-7 text-[15px] max-lg:hidden">
