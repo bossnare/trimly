@@ -3,9 +3,14 @@ import Fastify, { type FastifyError } from 'fastify';
 import { env } from './config/env.ts';
 import imageRoutes from './routes/image.route.ts';
 import { AppError } from './services/image.service.ts';
+import cors from '@fastify/cors';
 
 export const app = Fastify({
   logger: true,
+});
+
+await app.register(cors, {
+  origin: env.CORS_ORIGIN,
 });
 
 await app.register(multipart, {
