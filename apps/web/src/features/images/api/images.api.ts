@@ -3,11 +3,12 @@ import { ApiError } from "@/lib/http/errors";
 import type { ProcessRequest, ProcessedImage } from "../types";
 import { formatFromMime } from "../utils/format-utils";
 import { IMAGE_ENDPOINTS } from "./endpoints";
-import { buildFormData, expectedOutputFormat } from "./request-mappers";
+import { buildBody, buildQuery, expectedOutputFormat } from "./request-mappers";
 
 /** Sends one image to the backend and returns the processed binary. */
 export async function processImage(request: ProcessRequest, signal?: AbortSignal): Promise<ProcessedImage> {
-  const response = await backendClient.post<Blob>(IMAGE_ENDPOINTS[request.tool], buildFormData(request), {
+  const response = await backendClient.post<Blob>(IMAGE_ENDPOINTS[request.tool], buildBody(request.file), {
+    params: buildQuery(request),
     responseType: "blob",
     signal,
   });

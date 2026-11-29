@@ -12,13 +12,13 @@ export function EditorTopbar() {
   const { phase } = useProcessing();
   const reset = useResetEditor();
   return (
-    <header className="flex min-h-15 items-center justify-between gap-3 border-b border-border px-4 py-2">
+    <header className="border-border flex min-h-15 items-center justify-between gap-3 border-b px-4 py-2">
       <div className="flex min-w-0 items-center gap-2.5">
         <Logo />
         <span aria-hidden className="text-border">
           /
         </span>
-        <span className="truncate text-muted-foreground">{state.source?.name ?? "New image"}</span>
+        <span className="text-muted-foreground truncate">{state.source?.name ?? "New image"}</span>
       </div>
       <div className="flex items-center gap-2">
         {state.source && (
