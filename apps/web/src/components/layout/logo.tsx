@@ -1,20 +1,25 @@
+"use client";
+
 import Link from "next/link";
 import { cn } from "@/lib/utils/cn";
+import Image from "next/image";
+import { useSyncExternalStore } from "react";
+
+const subscribe = () => () => {};
 
 export function LogoMark({ className }: { className?: string }) {
+  const mounted = useSyncExternalStore(
+    subscribe,
+    () => true,
+    () => false,
+  );
+
   return (
-    <svg viewBox="0 0 120 120" role="img" aria-label="Trimly" className={cn("size-8", className)}>
-      <rect width="120" height="120" rx="28" className="fill-brand-fill" />
-      <path
-        d="M28 46V34Q28 28 34 28H46M92 74V86Q92 92 86 92H74"
-        fill="none"
-        stroke="white"
-        strokeWidth="7"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-      <path d="M44 42H76M60 42V78" fill="none" stroke="white" strokeWidth="9" strokeLinecap="round" />
-    </svg>
+    <div className={cn(!mounted && "animate-pulse", "bg-muted size-8 overflow-hidden rounded", className)}>
+      {mounted && (
+        <Image width={512} height={512} src="/icons/icon.svg" alt="logo-mark" className="size-full" />
+      )}
+    </div>
   );
 }
 
@@ -24,7 +29,7 @@ export function Logo({ className, href = "/" }: { className?: string; href?: str
       href={href}
       aria-label="Trimly home"
       className={cn(
-        "inline-flex items-center gap-2.5 rounded-full focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring",
+        "focus-visible:outline-ring inline-flex items-center gap-2.5 rounded-full focus-visible:outline-2 focus-visible:outline-offset-4",
         className,
       )}
     >
