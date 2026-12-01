@@ -44,17 +44,20 @@ export function CompareSlider({
   return (
     <div
       className={cn(
-        "relative aspect-[4/3] w-full overflow-hidden rounded-lg bg-muted select-none focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-ring",
+        "bg-muted focus-within:outline-ring relative aspect-[4/3] w-full overflow-hidden rounded-lg select-none focus-within:outline-2 focus-within:outline-offset-2",
         className,
       )}
     >
       <div className={cn("absolute inset-0", checkerboardAfter && "checkerboard")}>{after}</div>
-      <div className="absolute inset-0 bg-muted" style={{ clipPath: `inset(0 ${100 - value}% 0 0)` }}>
+      <div className="bg-muted absolute inset-0" style={{ clipPath: `inset(0 ${100 - value}% 0 0)` }}>
         {before}
       </div>
       <span className={cn(tagClass, "left-3")}>Before</span>
       <span className={cn(tagClass, "right-3")}>After</span>
-      <div className="pointer-events-none absolute inset-y-0 w-0.5 -translate-x-1/2 bg-white" style={{ left: `${value}%` }}>
+      <div
+        className="pointer-events-none absolute inset-y-0 w-0.5 -translate-x-1/2 bg-white"
+        style={{ left: `${value}%` }}
+      >
         <div className="absolute top-1/2 left-1/2 flex size-10 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-white text-neutral-900 shadow-lg">
           <ChevronsLeftRight aria-hidden className="size-5" />
         </div>
