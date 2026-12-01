@@ -17,10 +17,10 @@
 
 :root {
   /* Base radius. rounded-xl = 24px (tiles), rounded-md = 14px (inner panels). */
-  --radius: 1rem;
+  --radius: 0.6rem;
 
   /* Page background (#ffffff). */
-  --background: oklch(1.000 0 0);
+  --background: oklch(1 0 0);
 
   /* Default text (#0a0a0b). */
   --foreground: oklch(0.145 0.002 286);
@@ -32,7 +32,7 @@
   --card-foreground: oklch(0.145 0.002 286);
 
   /* Menus, tooltips, dialogs (#ffffff). */
-  --popover: oklch(1.000 0 0);
+  --popover: oklch(1 0 0);
 
   /* Text inside popovers. */
   --popover-foreground: oklch(0.145 0.002 286);
@@ -92,10 +92,10 @@
   --chart-5: oklch(0.576 0.192 290);
 
   /* Transparency grid, dark squares. */
-  --checker-a: oklch(0.940 0 0);
+  --checker-a: oklch(0.94 0 0);
 
   /* Transparency grid, light squares. */
-  --checker-b: oklch(1.000 0 0);
+  --checker-b: oklch(1 0 0);
 
   /* Hairlines: card borders, dividers, nav outline. */
   --border: oklch(0 0 0 / 9%);
@@ -155,7 +155,7 @@
   --muted-foreground: oklch(0.699 0.013 286);
 
   /* Hover/selected item background (#1a1a1f). */
-  --accent: oklch(0.220 0.010 286);
+  --accent: oklch(0.22 0.01 286);
 
   /* Text on accent. */
   --accent-foreground: oklch(0.967 0.001 286);
@@ -185,7 +185,7 @@
   --chart-3: oklch(0.791 0.134 79);
 
   /* Chart 4: coral (#ec8d7a). */
-  --chart-4: oklch(0.739 0.120 32);
+  --chart-4: oklch(0.739 0.12 32);
 
   /* Chart 5: violet (#a78bfa). */
   --chart-5: oklch(0.709 0.159 294);
@@ -270,7 +270,9 @@
   body {
     @apply bg-background text-foreground font-sans antialiased;
   }
-  h1, h2, h3 {
+  h1,
+  h2,
+  h3 {
     @apply font-heading;
     letter-spacing: -0.04em; /* tight display tracking, the signature of this look */
   }
@@ -279,7 +281,11 @@
 @layer components {
   /* Silver fade on large headlines: text to 50% of itself. Use on h1/h2 only. */
   .text-gradient {
-    background: linear-gradient(180deg, var(--foreground) 35%, color-mix(in srgb, var(--foreground) 50%, transparent));
+    background: linear-gradient(
+      180deg,
+      var(--foreground) 35%,
+      color-mix(in srgb, var(--foreground) 50%, transparent)
+    );
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
@@ -297,7 +303,9 @@
       linear-gradient(45deg, var(--checker-a) 25%, transparent 25%, transparent 75%, var(--checker-a) 75%),
       linear-gradient(45deg, var(--checker-a) 25%, transparent 25%, transparent 75%, var(--checker-a) 75%);
     background-size: 20px 20px;
-    background-position: 0 0, 10px 10px;
+    background-position:
+      0 0,
+      10px 10px;
   }
 
   /* Large faint ring outline behind the hero. */

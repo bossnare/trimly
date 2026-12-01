@@ -24,7 +24,6 @@ export function Stage() {
   return (
     <main
       className={cn(
-        phase === "ready" || (phase === "result" && "sticky top-0 z-20"),
         "flex min-w-0 flex-1 flex-col items-center justify-center bg-[radial-gradient(var(--border)_1px,transparent_1px)] bg-size-[24px_24px] p-4 lg:overflow-y-auto lg:p-7",
       )}
     >

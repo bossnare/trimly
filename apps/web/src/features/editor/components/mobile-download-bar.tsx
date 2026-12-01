@@ -17,7 +17,7 @@ export function MobileDownloadBar() {
 
   const savings = computeSavings(state.source.size, result.size);
   return (
-    <div className="border-input bg-card fixed inset-x-0 bottom-0 z-10 flex items-center justify-between gap-3 border-t px-4 pt-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))] lg:hidden">
+    <div className="border-input bg-card sticky bottom-0 z-10 flex items-center justify-between gap-3 border-t px-4 pt-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))] shadow-lg lg:hidden">
       <div className="flex flex-col gap-1">
         <Badge tone={savings.kind === "larger" ? "warning" : "accent"} className="w-fit">
           {savings.label}
